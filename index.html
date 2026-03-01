@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presiona en el corazón</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#fbe4ec;
+  font-family:"Georgia", serif;
+  padding:15px;
+  box-sizing:border-box;
+}
+
+.container{
+  position:relative;
+  text-align:center;
+  width:100%;
+  max-width:500px;
+}
+
+/* ❤️ CORAZÓN RESPONSIVE */
+.heart{
+  font-size:clamp(120px, 25vw, 220px);
+  cursor:pointer;
+  animation:latido 1s infinite;
+  position:relative;
+  display:inline-block;
+  user-select:none;
+}
+
+.heart span{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:clamp(14px, 3.5vw, 28px);
+  font-weight:bold;
+  color:white;
+  text-shadow:0 2px 6px rgba(0,0,0,0.5);
+  pointer-events:none;
+}
+
+@keyframes latido{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.15);}
+  100%{transform:scale(1);}
+}
+
+/* 💌 MODAL RESPONSIVE */
+.carta{
+  display:none;
+  width:100%;
+  max-width:420px;
+  background:#fffdf7;
+  padding:30px 20px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.25);
+  text-align:left;
+  line-height:1.6;
+  position:relative;
+  max-height:85vh;
+  overflow-y:auto;
+  margin:0 auto;
+}
+
+.cerrar{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:22px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.abierta .carta{
+  display:block;
+}
+
+.abierta .heart{
+  display:none;
+}
+
+h2{
+  text-align:center;
+  margin-top:0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+
+  <!-- ❤️ CORAZÓN -->
+  <div class="heart" onclick="abrirCarta()">
+    ❤️
+    <span>PULSA AQUÍ</span>
+  </div>
+
+  <!-- 💌 CARTA -->
+  <div class="carta">
+    <div class="cerrar" onclick="cerrarCarta()">✖</div>
+    <h2>Para Ti</h2>
+    <p> Mi amor, <br><br> Se que aveces me comporto como un niño, pero quiero que sepas que te amo con todo lo que soy. Eres la luz que ilumina mis días y la razón de mi sonrisa. Cada momento a tu lado es un regalo que atesoro profundamnete, y no me imagino mi vida sin ti, se que aveces soy tonto, torpe, distraido, quizas te hago enojar demasiado que aveces me siento mal por todo eso, no me se expresar muy bien :c, te juro que si algun día llegas a faltarme y no regresas caeré en un mar de lagrimas, me quebrare en mil pedazos y si piensas que exagero o encontrare a alguien mejor que tu y sere feliz pues eso no sera verdad, no encontrare a nadie como tu, nadie podria llenar ese vacio que dejarias, mi corazon solo es tuyo y la verdad nadie llegaria a ocupar tu lugar, solo quiero que seas tu, yo me desvivo de amor por ti, la gente cree que enamorarse es de tontos, entonces yo soy el tonto totalmente enamorado de ti, y si rogar es para cobardes, yo sere el cobarde que mas amor te puede dar, disculpame si soy insistente y muy intenso, solo quiero demostrarte lo mucho que te amo y que realmente me importas. <br><br> No quiero rendirme en demostrarte lo mucho que te amo, no quiero rendirme en hacerte feliz, no me quiero rendir en amarte, no me quiero rendir en demostrarte que eres lo mas importante para mi, se que aveces nos confictuamos, pero somos nosotros mismos con los problemas, aveces me pongo sobrepensar si soy el chico que quieres, que no soy suficiente para ti, pero quiero decirte que yo te amo deveritas, deveritas, yo no pienso fallarte, tengo muchos defectos, pero si pudiera abrir mi corazón y mostrarte lo que siento, si pudieras ver lo que significas para mi, entenderias porque aveces se me sale las lagrimas, porque soy muy sensible, desde que llegaste a mi vida, todo en mi cambio, un dia desperte y supe que tu presencia me hacia bien, que en ti habia una paz que no encontraba en ninguna otra parte, que tu compañia era de esas cosas que no se buscan, los ojos llorosos y rojos que te escriben todo esto dicen que no puedo perderte, me costo mucho tiempo confesarte mis sentimientos que siempre los guarde desde el dia que te conoci, y ahora que estamos juntos, no quiero perderte, no quiero perder lo que tenemos, no quiero perderte a ti, no quiero perder tu amor, yo te amo y solo quiero verte feiz siempre, se que utimante hemos tenido discuciones, pero miamor por ti mis sentimientos nunca va a cambiar por muy peleados que estemos siempre buscare la manera de arreglar todo, prefiero salvar nuestra relacion mil veces a que engañarte e irme con otras como la mayoria lo hace, yo no soy asi, y te lo voy a demostar siempre, los problemas nunca seran mas grandes de lo que siento por ti, mi amor por ti es imenso eres y seras la chica que ilumina mis dias y mi corazon, te amo como no tienes idea. <br><br> Con mucho amor FRANk ❤️ </p>
+  </div>
+
+</div>
+
+<script>
+function abrirCarta(){
+  document.getElementById("box").classList.add("abierta");
+}
+
+function cerrarCarta(){
+  document.getElementById("box").classList.remove("abierta");
+}
+</script>
+
+</body>
+</html>
